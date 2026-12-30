@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>سبّاح Freestyle في حوض زجاجي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- لوحة المعلومات والتحكم -->
+  <header class="panel">
+    <div class="row status">
+      <strong id="strokeText"></strong>
+      <strong id="breathText"></strong>
+    </div>
+
+    <!-- شريط التوقيت: نَفَس كل 3 كاتشات -->
+    <div class="timeline">
+      <span>كاتش 1</span>
+      <span>كاتش 2</span>
+      <span>كاتش 3</span>
+      <i id="breathZone"></i>
+      <i id="playhead"></i>
+    </div>
+
+    <div class="row">
+      <button id="pauseButton" type="button">إيقاف</button>
+      <label for="speedRange">السرعة</label>
+      <input id="speedRange" type="range" min="0.15" max="1.6" step="0.05" value="0.8">
+      <span id="breathTime"></span>
+    </div>
+  </header>
+
+  <!-- مشهد الحوض -->
+  <main>
+    <canvas id="scene" aria-label="سبّاح بيعوم freestyle في حوض زجاجي"></canvas>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

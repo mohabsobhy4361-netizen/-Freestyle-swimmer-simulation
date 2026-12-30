@@ -1,0 +1,155 @@
+/* ===== 1) الألوان ===== */
+:root {
+  --panel: #ffffff;
+  --text: #08304a;
+  --segment: #d5e7f1;
+  --accent: #ff5a36;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel: #082235;
+    --text: #e8f6ff;
+    --segment: #1d4560;
+    color-scheme: dark;
+  }
+}
+
+/* ===== 2) تخطيط الصفحة: اللوحة فوق والحوض ياخد الباقي ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh; /* بيراعي شريط المتصفح في الموبايل */
+  font-family: Cairo, system-ui, sans-serif;
+  background: var(--panel);
+  color: var(--text);
+}
+
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 3) لوحة التحكم ===== */
+.panel {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  font-size: 0.85rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.status {
+  white-space: nowrap;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  direction: ltr;
+  gap: 3px;
+  margin: 6px 0;
+  text-align: center;
+}
+
+.timeline span {
+  flex: 1;
+  line-height: 22px;
+  border-radius: 5px;
+  background: var(--segment);
+}
+
+.timeline i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+#breathZone {
+  border-radius: 5px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+#playhead {
+  width: 3px;
+  background: var(--text);
+}
+
+button {
+  min-width: 76px;
+  min-height: 38px; /* حجم مريح للمس */
+  font: 800 0.85rem Cairo, system-ui, sans-serif;
+  color: var(--panel);
+  background: var(--text);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--accent);
+}
+
+/* ===== 4) الشاشات الصغيرة ===== */
+@media (max-width: 360px) {
+  .panel {
+    font-size: 0.75rem;
+  }
+}
+
+/* الموبايل بالعرض */
+@media (max-height: 500px) {
+  .panel {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 0.75rem;
+  }
+
+  .timeline {
+    margin: 2px 0;
+  }
+
+  .timeline span {
+    line-height: 16px;
+  }
+
+  button {
+    min-height: 30px;
+  }
+
+  input[type="range"] {
+    height: 24px;
+  }
+}
